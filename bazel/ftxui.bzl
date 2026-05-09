@@ -30,6 +30,10 @@ def ftxui_cc_library(
         linkopts = [],
         visibility = ["//visibility:public"],
         deps = []):
+
+    copts = windows_copts()
+    copts = copts + ["-DIS_FTXUI_" + name.upper() + "_IMPL"]
+
     cc_library(
         name = name,
         srcs = srcs,
@@ -40,7 +44,7 @@ def ftxui_cc_library(
         includes = [
             "src",
         ],
-        copts = windows_copts(),
+        copts = copts,
         visibility = visibility,
     )
 
